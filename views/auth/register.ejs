@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Register - SkillSync</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <%- include("../partials/navbar") %>
+
+
+    <main class="auth-page">
+
+
+        <div class="auth-wrapper">
+
+
+            <!-- LEFT SIDE -->
+
+            <section class="auth-intro register-intro">
+
+                <div class="auth-intro-icon">
+                    🚀
+                </div>
+
+                <span>
+                    JOIN SKILLSYNC
+                </span>
+
+                <h1>
+                    Start your
+                    skill exchange journey.
+                </h1>
+
+                <p>
+                    Create your account and connect with
+                    people who can teach, learn and grow
+                    alongside you.
+                </p>
+
+
+                <div class="auth-benefits">
+
+                    <div>
+                        <span>✓</span>
+                        Share the skills you can teach
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Add skills you want to learn
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Connect through skill exchanges
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REGISTER CARD -->
+
+            <section class="auth-form-card">
+
+                <div class="auth-card-heading">
+
+                    <div class="auth-card-icon">
+                        ✨
+                    </div>
+
+                    <span>
+                        CREATE ACCOUNT
+                    </span>
+
+                    <h2>
+                        Join SkillSync
+                    </h2>
+
+                    <p>
+                        Create your account to get started.
+                    </p>
+
+                </div>
+
+
+                <%- include("../partials/messages") %>
+
+
+                <form
+                    action="/auth/register"
+                    method="POST"
+                    class="auth-modern-form"
+                >
+
+                    <div class="auth-input-group">
+
+                        <label>
+                            Name
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <span>
+                                👤
+                            </span>
+
+                            <input
+                                type="text"
+                                name="name"
+                                placeholder="Enter your name"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-input-group">
+
+                        <label>
+                            Email
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <span>
+                                ✉️
+                            </span>
+
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-input-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <span>
+                                🔒
+                            </span>
+
+                            <input
+                                type="password"
+                                name="password"
+                                placeholder="Create a password"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="auth-submit-btn"
+                    >
+                        🚀 Create My Account
+                    </button>
+
+                </form>
+
+
+                <div class="auth-switch">
+
+                    <span>
+                        Already have an account?
+                    </span>
+
+                    <a href="/auth/login">
+                        Login here →
+                    </a>
+
+                </div>
+
+
+                <a
+                    href="/"
+                    class="auth-back-home"
+                >
+                    ← Back to Home
+                </a>
+
+
+            </section>
+
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

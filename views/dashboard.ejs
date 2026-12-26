@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard - SkillSync</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <%- include("partials/navbar") %>
+
+
+    <main class="dashboard-page">
+
+        <div class="dashboard-container">
+
+
+            <%- include("partials/messages") %>
+
+
+            <!-- WELCOME -->
+
+            <section class="dashboard-hero">
+
+                <div>
+
+                    <span class="dashboard-label">
+                        YOUR SKILLSYNC SPACE
+                    </span>
+
+                    <h1>
+                        Welcome back, <%= currentUser.name %>! 👋
+                    </h1>
+
+                    <p>
+                        Manage your skills, discover people and
+                        continue your skill exchanges.
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-hero-icon">
+                    ✨
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <section class="dashboard-section">
+
+                <div class="dashboard-section-title">
+
+                    <span>
+                        QUICK ACTIONS
+                    </span>
+
+                    <h2>
+                        What would you like to do?
+                    </h2>
+
+                </div>
+
+
+                <div class="dashboard-action-grid">
+
+
+                    <a
+                        href="/skills"
+                        class="dashboard-action-card lavender"
+                    >
+
+                        <div class="dashboard-action-icon">
+                            🛠️
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                My Skills
+                            </h3>
+
+                            <p>
+                                Add skills you can teach
+                                or want to learn.
+                            </p>
+
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="/discover"
+                        class="dashboard-action-card blue"
+                    >
+
+                        <div class="dashboard-action-icon">
+                            🔍
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Discover Users
+                            </h3>
+
+                            <p>
+                                Find people who can teach
+                                your wanted skills.
+                            </p>
+
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="/profile"
+                        class="dashboard-action-card mint"
+                    >
+
+                        <div class="dashboard-action-icon">
+                            👤
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                My Profile
+                            </h3>
+
+                            <p>
+                                View and update your profile
+                                information.
+                            </p>
+
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="/requests"
+                        class="dashboard-action-card peach"
+                    >
+
+                        <div class="dashboard-action-icon">
+                            🤝
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Skill Exchanges
+                            </h3>
+
+                            <p>
+                                Manage your received
+                                exchange requests.
+                            </p>
+
+                        </div>
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- HOW IT WORKS -->
+
+            <section class="dashboard-info">
+
+                <div class="dashboard-info-icon">
+                    💡
+                </div>
+
+                <div>
+
+                    <span>
+                        GETTING STARTED
+                    </span>
+
+                    <h2>
+                        Build your SkillSync network
+                    </h2>
+
+                    <p>
+                        Add the skills you can offer and the skills
+                        you want to learn. Then discover people who
+                        match your learning goals and send them a
+                        skill exchange request.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+</body>
+
+</html>

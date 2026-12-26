@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Discover Users - SkillSync</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <%- include("partials/navbar.ejs") %>
+
+
+    <main class="discover-page">
+
+        <div class="discover-container">
+
+
+            <%- include("partials/messages.ejs") %>
+
+
+            <!-- HEADER -->
+
+            <section class="discover-hero">
+
+                <div>
+
+                    <span class="discover-label">
+                        SKILLSYNC DISCOVERY
+                    </span>
+
+                    <h1>
+                        🔍 Discover Users
+                    </h1>
+
+                    <p>
+                        Find people who can teach you the
+                        skills you want to learn.
+                    </p>
+
+                </div>
+
+
+                <div class="discover-icon">
+                    🤝
+                </div>
+
+            </section>
+
+
+            <% if (wantedSkills.length === 0) { %>
+
+
+                <!-- NO WANTED SKILLS -->
+
+                <section class="discover-empty">
+
+                    <div class="discover-empty-icon">
+                        🎯
+                    </div>
+
+                    <h2>
+                        Add skills you want to learn
+                    </h2>
+
+                    <p>
+                        You haven't added any wanted skills yet.
+                        Add some skills so SkillSync can find
+                        people who can teach you.
+                    </p>
+
+                    <a
+                        href="/skills"
+                        class="discover-btn discover-btn-purple"
+                    >
+                        🛠️ Add Wanted Skills
+                    </a>
+
+                </section>
+
+
+            <% } else { %>
+
+
+                <!-- WANTED SKILLS -->
+
+                <section class="wanted-skills-box">
+
+                    <div>
+
+                        <span>
+                            YOUR LEARNING GOALS
+                        </span>
+
+                        <h2>
+                            Skills You Want to Learn
+                        </h2>
+
+                    </div>
+
+
+                    <div class="wanted-skill-list">
+
+                        <% wantedSkills.forEach(userSkill => { %>
+
+                            <span class="discover-skill-badge">
+                                📚 <%= userSkill.Skill.name %>
+                            </span>
+
+                        <% }); %>
+
+                    </div>
+
+                </section>
+
+
+                <!-- MATCHES -->
+
+                <section class="matches-section">
+
+                    <div class="matches-heading">
+
+                        <div>
+
+                            <span>
+                                SKILL MATCHES
+                            </span>
+
+                            <h2>
+                                People Who Can Help You Learn
+                            </h2>
+
+                            <p>
+                                These users offer skills that match
+                                what you want to learn.
+                            </p>
+
+                        </div>
+
+
+                        <div class="match-count">
+                            <%= matchedUsers.length %>
+                            <small>matches</small>
+                        </div>
+
+                    </div>
+
+
+                    <% if (matchedUsers.length === 0) { %>
+
+
+                        <div class="discover-empty small-empty">
+
+                            <div class="discover-empty-icon">
+                                🔎
+                            </div>
+
+                            <h2>
+                                No Matching Users Yet
+                            </h2>
+
+                            <p>
+                                No users currently match your
+                                wanted skills. Try again after
+                                more people join SkillSync.
+                            </p>
+
+                        </div>
+
+
+                    <% } else { %>
+
+
+                        <div class="discover-user-grid">
+
+
+                            <% matchedUsers.forEach(user => { %>
+
+
+                                <article class="discover-user-card">
+
+                                    <div class="discover-user-top">
+
+                                        <div class="discover-user-avatar">
+                                            👤
+                                        </div>
+
+                                        <div>
+
+                                            <span>
+                                                SKILL TEACHER
+                                            </span>
+
+                                            <h3>
+                                                <%= user.name %>
+                                            </h3>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="discover-user-bio">
+
+                                        <strong>
+                                            📝 About
+                                        </strong>
+
+                                        <p>
+                                            <%= user.bio ||
+                                                "No bio added yet." %>
+                                        </p>
+
+                                    </div>
+
+
+                                    <div class="discover-offer">
+
+                                        <strong>
+                                            🛠️ Skills They Can Offer
+                                        </strong>
+
+
+                                        <div class="discover-skill-list">
+
+                                            <% user.Skills.forEach(skill => { %>
+
+                                                <span>
+                                                    <%= skill.name %>
+                                                </span>
+
+                                            <% }); %>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="discover-card-footer">
+
+                                        <a
+                                            href="/requests/send/<%= user.id %>"
+                                            class="discover-btn discover-btn-purple"
+                                        >
+                                            🤝 Send Exchange Request
+                                        </a>
+
+                                    </div>
+
+                                </article>
+
+
+                            <% }); %>
+
+
+                        </div>
+
+
+                    <% } %>
+
+
+                </section>
+
+
+            <% } %>
+
+
+        </div>
+
+    </main>
+
+
+</body>
+
+</html>

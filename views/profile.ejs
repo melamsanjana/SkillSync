@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Profile - SkillSync</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <%- include("partials/navbar.ejs") %>
+
+
+    <main class="profile-page">
+
+        <div class="profile-container">
+
+
+            <%- include("partials/messages.ejs") %>
+
+
+            <!-- PROFILE HEADER -->
+
+            <section class="profile-hero">
+
+                <div class="profile-avatar">
+                    👤
+                </div>
+
+                <div>
+
+                    <span class="profile-label">
+                        MY PROFILE
+                    </span>
+
+                    <h1>
+                        <%= user.name %>
+                    </h1>
+
+                    <p>
+                        Manage your personal information
+                        and learning skills.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE CONTENT -->
+
+            <div class="profile-grid">
+
+
+                <!-- EDIT PROFILE -->
+
+                <section class="profile-edit-card">
+
+                    <div class="profile-section-heading">
+
+                        <div class="profile-section-icon lavender-icon">
+                            ✏️
+                        </div>
+
+                        <div>
+
+                            <span>
+                                PERSONAL INFORMATION
+                            </span>
+
+                            <h2>
+                                Edit Profile
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <form
+                        action="/profile/update"
+                        method="POST"
+                        class="profile-form"
+                    >
+
+                        <div class="profile-input-group">
+
+                            <label>
+                                Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                value="<%= user.name %>"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="profile-input-group">
+
+                            <label>
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                value="<%= user.email %>"
+                                disabled
+                            >
+
+                            <small>
+                                Email cannot be changed.
+                            </small>
+
+                        </div>
+
+
+                        <div class="profile-input-group">
+
+                            <label>
+                                Bio
+                            </label>
+
+                            <textarea
+                                name="bio"
+                                placeholder="Tell others about yourself..."
+                            ><%= user.bio || "" %></textarea>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="profile-btn profile-btn-purple"
+                        >
+                            💾 Update Profile
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- SKILLS -->
+
+                <section class="profile-skills-card">
+
+                    <div class="profile-section-heading">
+
+                        <div class="profile-section-icon blue-icon">
+                            🛠️
+                        </div>
+
+                        <div>
+
+                            <span>
+                                YOUR SKILLS
+                            </span>
+
+                            <h2>
+                                My Skills
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <% if (
+                        user.Skills &&
+                        user.Skills.length > 0
+                    ) { %>
+
+
+                        <div class="profile-skill-group">
+
+                            <h3>
+                                🎓 Skills I Can Offer
+                            </h3>
+
+
+                            <div class="profile-skill-list">
+
+                                <%
+                                    const offeredSkills =
+                                        user.Skills.filter(
+                                            skill =>
+                                                skill.UserSkill.type === "offered"
+                                        );
+                                %>
+
+
+                                <% if (offeredSkills.length > 0) { %>
+
+                                    <% offeredSkills.forEach(skill => { %>
+
+                                        <span class="profile-skill offered">
+                                            ✓ <%= skill.name %>
+                                        </span>
+
+                                    <% }); %>
+
+                                <% } else { %>
+
+                                    <p class="profile-empty-text">
+                                        No offered skills added yet.
+                                    </p>
+
+                                <% } %>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="profile-skill-group">
+
+                            <h3>
+                                📚 Skills I Want to Learn
+                            </h3>
+
+
+                            <div class="profile-skill-list">
+
+                                <%
+                                    const wantedSkills =
+                                        user.Skills.filter(
+                                            skill =>
+                                                skill.UserSkill.type === "wanted"
+                                        );
+                                %>
+
+
+                                <% if (wantedSkills.length > 0) { %>
+
+                                    <% wantedSkills.forEach(skill => { %>
+
+                                        <span class="profile-skill wanted">
+                                            📖 <%= skill.name %>
+                                        </span>
+
+                                    <% }); %>
+
+                                <% } else { %>
+
+                                    <p class="profile-empty-text">
+                                        No wanted skills added yet.
+                                    </p>
+
+                                <% } %>
+
+                            </div>
+
+                        </div>
+
+
+                    <% } else { %>
+
+
+                        <div class="profile-empty">
+
+                            <div>
+                                🛠️
+                            </div>
+
+                            <h3>
+                                No Skills Added
+                            </h3>
+
+                            <p>
+                                Add skills to help SkillSync
+                                find suitable exchanges.
+                            </p>
+
+                            <a
+                                href="/skills"
+                                class="profile-btn profile-btn-blue"
+                            >
+                                ➕ Add Skills
+                            </a>
+
+                        </div>
+
+
+                    <% } %>
+
+
+                    <a
+                        href="/skills"
+                        class="profile-manage-link"
+                    >
+                        Manage My Skills →
+                    </a>
+
+                </section>
+
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+</body>
+
+</html>

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Exchange Workspace - SkillSync</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <%- include("partials/navbar.ejs") %>
+
+
+    <main class="workspace-page">
+
+        <div class="workspace-container">
+
+
+            <!-- =================================
+                 PAGE HEADER
+            ================================== -->
+
+            <section class="workspace-hero">
+
+                <div class="workspace-hero-content">
+
+                    <div class="workspace-icon">
+                        🤝
+                    </div>
+
+                    <div>
+
+                        <span class="workspace-label">
+                            SKILL EXCHANGE
+                        </span>
+
+                        <h1>
+                            Learning Workspace
+                        </h1>
+
+                        <p>
+                            Learn, teach, share materials and
+                            communicate in one place.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="workspace-back">
+
+                    <a
+                        href="/requests"
+                        class="workspace-btn workspace-btn-light"
+                    >
+                        ← Back to Requests
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <%- include("partials/messages.ejs") %>
+
+
+            <!-- =================================
+                 TEACHER / LEARNER
+            ================================== -->
+
+            <section class="people-grid">
+
+
+                <!-- TEACHER -->
+
+                <div class="person-box teacher-box">
+
+                    <div class="person-top">
+
+                        <div class="person-avatar">
+                            👨‍🏫
+                        </div>
+
+                        <div>
+
+                            <span class="person-label">
+                                TEACHER
+                            </span>
+
+                            <h2>
+                                <%= request.receiver.name %>
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="person-details">
+
+                        <p>
+                            <strong>📧 Email</strong>
+                            <span>
+                                <%= request.receiver.email %>
+                            </span>
+                        </p>
+
+                        <p>
+                            <strong>📝 Bio</strong>
+                            <span>
+                                <%= request.receiver.bio ||
+                                    "No bio added yet." %>
+                            </span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LEARNER -->
+
+                <div class="person-box learner-box">
+
+                    <div class="person-top">
+
+                        <div class="person-avatar">
+                            🎓
+                        </div>
+
+                        <div>
+
+                            <span class="person-label">
+                                LEARNER
+                            </span>
+
+                            <h2>
+                                <%= request.sender.name %>
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="person-details">
+
+                        <p>
+                            <strong>📧 Email</strong>
+                            <span>
+                                <%= request.sender.email %>
+                            </span>
+                        </p>
+
+                        <p>
+                            <strong>📝 Bio</strong>
+                            <span>
+                                <%= request.sender.bio ||
+                                    "No bio added yet." %>
+                            </span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- =================================
+                 PROGRESS
+            ================================== -->
+
+            <%
+                const totalTopics = topics.length;
+
+                const completedTopics = topics.filter(
+                    topic => topic.completedBy === learnerId
+                ).length;
+
+                const progressPercentage =
+                    totalTopics === 0
+                        ? 0
+                        : Math.round(
+                            (completedTopics / totalTopics) * 100
+                        );
+            %>
+
+
+            <section class="progress-container">
+
+                <div class="progress-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            YOUR LEARNING JOURNEY
+                        </span>
+
+                        <h2>
+                            📊 Learning Progress
+                        </h2>
+
+                        <p>
+                            Complete the topics assigned by your teacher.
+                        </p>
+
+                    </div>
+
+
+                    <div class="progress-percentage">
+                        <%= progressPercentage %>%
+                    </div>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                    <div
+                        class="progress-bar-fill"
+                        style="width: <%= progressPercentage %>%"
+                    ></div>
+
+                </div>
+
+
+                <div class="progress-footer">
+
+                    <span>
+                        <strong>
+                            <%= completedTopics %>
+                        </strong>
+                        completed
+                    </span>
+
+                    <span>
+                        <strong>
+                            <%= totalTopics %>
+                        </strong>
+                        total topics
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 TEACHER CREATE TOPIC
+            ================================== -->
+
+            <% if (currentUserId === teacherId) { %>
+
+
+                <section class="action-container create-container">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon purple">
+                            📚
+                        </div>
+
+                        <div>
+
+                            <span class="section-label">
+                                TEACHER PANEL
+                            </span>
+
+                            <h2>
+                                Create a Teaching Topic
+                            </h2>
+
+                            <p>
+                                Add a topic that the learner should study.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form
+                        action="/exchange/<%= request.id %>/topics/add"
+                        method="POST"
+                        class="workspace-form"
+                    >
+
+                        <div class="form-row">
+
+                            <div class="workspace-input-group">
+
+                                <label>
+                                    Topic Title
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="title"
+                                    placeholder="Example: Java OOP"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="workspace-input-group">
+
+                            <label>
+                                Topic Explanation
+                            </label>
+
+                            <textarea
+                                name="description"
+                                placeholder="Explain what the learner should study..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-button-row">
+
+                            <button
+                                type="submit"
+                                class="workspace-btn workspace-btn-purple"
+                            >
+                                ➕ Add Teaching Topic
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+            <% } %>
+
+
+            <!-- =================================
+                 TOPICS
+            ================================== -->
+
+            <section class="topics-container">
+
+                <div class="topics-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            LEARNING PLAN
+                        </span>
+
+                        <h2>
+                            📖 Learning Topics
+                        </h2>
+
+                        <p>
+                            Topics created by the teacher appear here.
+                        </p>
+
+                    </div>
+
+
+                    <div class="topic-count">
+
+                        <span>
+                            <%= totalTopics %>
+                        </span>
+
+                        Topics
+
+                    </div>
+
+                </div>
+
+
+                <% if (topics.length === 0) { %>
+
+
+                    <div class="empty-topic">
+
+                        <div class="empty-topic-icon">
+                            📚
+                        </div>
+
+                        <h3>
+                            No Topics Yet
+                        </h3>
+
+                        <p>
+                            The teacher has not added any
+                            teaching topics yet.
+                        </p>
+
+                    </div>
+
+
+                <% } else { %>
+
+
+                    <div class="topics-list">
+
+
+                        <% topics.forEach((topic, index) => { %>
+
+
+                            <article
+                                class="topic-container
+                                <%= topic.completedBy === learnerId
+                                    ? 'topic-completed'
+                                    : 'topic-active' %>"
+                            >
+
+
+                                <!-- TOPIC HEADER -->
+
+                                <div class="topic-top">
+
+                                    <div class="topic-number">
+
+                                        <%= index + 1 %>
+
+                                    </div>
+
+
+                                    <div class="topic-main">
+
+                                        <div class="topic-title-row">
+
+                                            <h3>
+                                                <%= topic.title %>
+                                            </h3>
+
+
+                                            <% if (
+                                                topic.completedBy === learnerId
+                                            ) { %>
+
+                                                <span class="topic-status completed">
+                                                    ✓ Completed
+                                                </span>
+
+                                            <% } else { %>
+
+                                                <span class="topic-status pending">
+                                                    ◷ In Progress
+                                                </span>
+
+                                            <% } %>
+
+                                        </div>
+
+
+                                        <p class="topic-description">
+
+                                            <%= topic.description ||
+                                                "No explanation provided." %>
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- TOPIC ACTION -->
+
+                                <div class="topic-action-area">
+
+
+                                    <% if (currentUserId === learnerId) { %>
+
+
+                                        <form
+                                            action="/exchange/topics/<%= topic.id %>/complete"
+                                            method="POST"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="workspace-btn
+                                                <%= topic.completedBy === learnerId
+                                                    ? 'workspace-btn-warning'
+                                                    : 'workspace-btn-success' %>"
+                                            >
+
+                                                <%= topic.completedBy === learnerId
+                                                    ? "↩ Mark as Incomplete"
+                                                    : "✓ Mark as Completed"
+                                                %>
+
+                                            </button>
+
+                                        </form>
+
+
+                                    <% } %>
+
+
+                                    <% if (
+                                        topic.completedBy === learnerId &&
+                                        topic.completedAt
+                                    ) { %>
+
+                                        <div class="completion-date">
+
+                                            ✓ Completed on
+                                            <%= new Date(
+                                                topic.completedAt
+                                            ).toLocaleDateString() %>
+
+                                        </div>
+
+                                    <% } %>
+
+
+                                </div>
+
+
+                                <!-- =================================
+                                     MATERIALS
+                                ================================== -->
+
+                                <div class="topic-section">
+
+                                    <div class="subsection-header">
+
+                                        <div class="subsection-icon blue">
+                                            📎
+                                        </div>
+
+                                        <div>
+
+                                            <h4>
+                                                Learning Materials
+                                            </h4>
+
+                                            <p>
+                                                Materials shared by the teacher.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <% if (topic.materials.length === 0) { %>
+
+
+                                        <div class="mini-empty">
+                                            📂 No materials uploaded yet.
+                                        </div>
+
+
+                                    <% } else { %>
+
+
+                                        <div class="materials-list">
+
+
+                                            <% topic.materials.forEach(material => { %>
+
+
+                                                <div class="material-container">
+
+                                                    <div class="material-info">
+
+                                                        <div class="material-icon">
+                                                            📄
+                                                        </div>
+
+                                                        <div>
+
+                                                            <strong>
+                                                                <%= material.fileName %>
+                                                            </strong>
+
+                                                            <small>
+                                                                Learning material
+                                                            </small>
+
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <a
+                                                        href="<%= material.filePath %>"
+                                                        target="_blank"
+                                                        class="workspace-btn workspace-btn-blue"
+                                                    >
+                                                        📥 Open
+                                                    </a>
+
+                                                </div>
+
+
+                                            <% }) %>
+
+
+                                        </div>
+
+
+                                    <% } %>
+
+
+                                    <!-- TEACHER UPLOAD -->
+
+                                    <% if (currentUserId === teacherId) { %>
+
+
+                                        <div class="upload-container">
+
+                                            <div class="upload-info">
+
+                                                <div class="upload-icon">
+                                                    📤
+                                                </div>
+
+                                                <div>
+
+                                                    <h4>
+                                                        Upload Material
+                                                    </h4>
+
+                                                    <p>
+                                                        PDF, PPT, DOC, TXT,
+                                                        JPG or PNG — max 10 MB.
+                                                    </p>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <form
+                                                action="/exchange/topics/<%= topic.id %>/material"
+                                                method="POST"
+                                                enctype="multipart/form-data"
+                                                class="upload-form"
+                                            >
+
+                                                <input
+                                                    type="file"
+                                                    name="material"
+                                                    required
+                                                >
+
+
+                                                <button
+                                                    type="submit"
+                                                    class="workspace-btn workspace-btn-orange"
+                                                >
+                                                    📤 Upload
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+
+                                    <% } %>
+
+
+                                </div>
+
+
+                                <!-- =================================
+                                     DOUBTS
+                                ================================== -->
+
+                                <% if (currentUserId === learnerId) { %>
+
+
+                                    <div class="topic-section">
+
+                                        <div class="subsection-header">
+
+                                            <div class="subsection-icon purple">
+                                                ❓
+                                            </div>
+
+                                            <div>
+
+                                                <h4>
+                                                    Ask a Doubt
+                                                </h4>
+
+                                                <p>
+                                                    Ask your teacher about
+                                                    anything you don't understand.
+                                                </p>
+
+                                            </div>
+
+                                        </div>
+
+
+                                        <form
+                                            action="/exchange/topics/<%= topic.id %>/doubt"
+                                            method="POST"
+                                            class="doubt-form"
+                                        >
+
+                                            <textarea
+                                                name="question"
+                                                placeholder="Type your doubt here..."
+                                                required
+                                            ></textarea>
+
+
+                                            <button
+                                                type="submit"
+                                                class="workspace-btn workspace-btn-purple"
+                                            >
+                                                💬 Ask Doubt
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+
+                                <% } %>
+
+
+                                <!-- =================================
+                                     QUESTIONS
+                                ================================== -->
+
+                                <div class="topic-section">
+
+                                    <div class="subsection-header">
+
+                                        <div class="subsection-icon peach">
+                                            💬
+                                        </div>
+
+                                        <div>
+
+                                            <h4>
+                                                Questions & Replies
+                                            </h4>
+
+                                            <p>
+                                                Discuss this topic with your teacher.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <% if (topic.doubts.length === 0) { %>
+
+
+                                        <div class="mini-empty">
+                                            💬 No questions yet.
+                                        </div>
+
+
+                                    <% } else { %>
+
+
+                                        <div class="doubts-list">
+
+
+                                            <% topic.doubts.forEach(doubt => { %>
+
+
+                                                <div class="doubt-container">
+
+
+                                                    <div class="doubt-header">
+
+                                                        <span>
+                                                            ❓ Learner's Question
+                                                        </span>
+
+                                                    </div>
+
+
+                                                    <p class="doubt-question">
+                                                        <%= doubt.question %>
+                                                    </p>
+
+
+                                                    <% if (doubt.reply) { %>
+
+
+                                                        <div class="reply-container">
+
+                                                            <div class="reply-title">
+                                                                👨‍🏫 Teacher's Reply
+                                                            </div>
+
+                                                            <p>
+                                                                <%= doubt.reply %>
+                                                            </p>
+
+                                                        </div>
+
+
+                                                    <% } else { %>
+
+
+                                                        <div class="waiting-container">
+
+                                                            ⏳ Waiting for
+                                                            teacher's reply
+
+                                                        </div>
+
+
+                                                    <% } %>
+
+
+                                                    <% if (
+                                                        currentUserId === teacherId &&
+                                                        !doubt.reply
+                                                    ) { %>
+
+
+                                                        <form
+                                                            action="/exchange/doubts/<%= doubt.id %>/reply"
+                                                            method="POST"
+                                                            class="reply-form"
+                                                        >
+
+                                                            <textarea
+                                                                name="reply"
+                                                                placeholder="Write your reply..."
+                                                                required
+                                                            ></textarea>
+
+
+                                                            <button
+                                                                type="submit"
+                                                                class="workspace-btn workspace-btn-success"
+                                                            >
+                                                                ↩️ Send Reply
+                                                            </button>
+
+                                                        </form>
+
+
+                                                    <% } %>
+
+
+                                                </div>
+
+
+                                            <% }) %>
+
+
+                                        </div>
+
+
+                                    <% } %>
+
+
+                                </div>
+
+
+                            </article>
+
+
+                        <% }) %>
+
+
+                    </div>
+
+
+                <% } %>
+
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+</body>
+
+</html>

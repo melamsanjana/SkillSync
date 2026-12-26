@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Send Request - SkillSync</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include("partials/navbar.ejs") %>
+
+    <h1>Send Skill Exchange Request</h1>
+
+    <%- include("partials/messages.ejs") %>
+
+    <h2>Send request to: <%= receiver.name %></h2>
+
+    <p>
+        <strong>Bio:</strong>
+        <%= receiver.bio || "No bio added yet." %>
+    </p>
+
+    <form action="/requests/send/<%= receiver.id %>" method="POST">
+
+        <div>
+            <label>Message (Optional)</label>
+            <br>
+
+            <textarea
+                name="message"
+                rows="5"
+                cols="50"
+                placeholder="Hi! I would like to exchange skills with you."
+            ></textarea>
+        </div>
+
+        <br>
+
+        <button type="submit">
+            Send Request
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/discover">Back to Discover Users</a>
+
+</body>
+
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Received Requests - SkillSync</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include("partials/navbar.ejs") %>
+
+    <div class="container">
+
+        <div class="page-title">
+            <h1>📩 Received Requests</h1>
+            <p>Manage skill exchange requests from other users.</p>
+        </div>
+
+
+        <!-- Flash Messages -->
+
+        <%- include("partials/messages.ejs") %>
+
+
+        <% if (requests.length === 0) { %>
+
+            <div class="empty-state">
+
+                <h2>📭 No Requests Yet</h2>
+
+                <p>
+                    You haven't received any skill exchange requests yet.
+                </p>
+
+                <a href="/discover" class="btn">
+                    🔍 Discover Users
+                </a>
+
+            </div>
+
+        <% } else { %>
+
+
+            <% requests.forEach(request => { %>
+
+                <div class="request-card">
+
+                    <!-- Sender -->
+
+                    <h3>
+                        👤 <%= request.sender.name %>
+                    </h3>
+
+
+                    <% if (request.sender.email) { %>
+
+                        <p>
+                            <strong>Email:</strong>
+                            <%= request.sender.email %>
+                        </p>
+
+                    <% } %>
+
+
+                    <!-- Message -->
+
+                    <p>
+                        <strong>Message:</strong>
+
+                        <%= request.message || "No message provided." %>
+                    </p>
+
+
+                    <!-- Status -->
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        <% if (request.status === "pending") { %>
+
+                            <span class="badge badge-warning">
+                                Pending
+                            </span>
+
+                        <% } else if (request.status === "accepted") { %>
+
+                            <span class="badge badge-success">
+                                Accepted
+                            </span>
+
+                        <% } else { %>
+
+                            <span class="badge badge-danger">
+                                Rejected
+                            </span>
+
+                        <% } %>
+
+                    </p>
+
+
+                    <!-- Pending Actions -->
+
+                    <% if (request.status === "pending") { %>
+
+                        <div class="request-actions">
+
+                            <form
+                                action="/requests/accept/<%= request.id %>"
+                                method="POST"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="btn-success"
+                                >
+                                    ✅ Accept
+                                </button>
+
+                            </form>
+
+
+                            <form
+                                action="/requests/reject/<%= request.id %>"
+                                method="POST"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="btn-danger"
+                                >
+                                    ❌ Reject
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    <% } %>
+
+
+                    <!-- Accepted Request -->
+
+                    <% if (request.status === "accepted") { %>
+
+                        <div style="margin-top: 15px;">
+
+                            <a
+                                href="/exchange/<%= request.id %>"
+                                class="btn btn-success"
+                            >
+                                🚀 Open Workspace
+                            </a>
+
+                        </div>
+
+                    <% } %>
+
+
+                </div>
+
+            <% }) %>
+
+
+        <% } %>
+
+    </div>
+
+
+</body>
+
+</html>

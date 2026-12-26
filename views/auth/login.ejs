@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login - SkillSync</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <%- include("../partials/navbar") %>
+
+
+    <main class="auth-page">
+
+
+        <div class="auth-wrapper">
+
+
+            <!-- LEFT SIDE -->
+
+            <section class="auth-intro login-intro">
+
+                <div class="auth-intro-icon">
+                    👋
+                </div>
+
+                <span>
+                    WELCOME BACK
+                </span>
+
+                <h1>
+                    Continue your
+                    SkillSync journey.
+                </h1>
+
+                <p>
+                    Connect with people, exchange skills,
+                    and keep learning something new.
+                </p>
+
+
+                <div class="auth-benefits">
+
+                    <div>
+                        <span>✓</span>
+                        Discover people with useful skills
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Continue your skill exchanges
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Learn and grow together
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOGIN CARD -->
+
+            <section class="auth-form-card">
+
+                <div class="auth-card-heading">
+
+                    <div class="auth-card-icon">
+                        🔐
+                    </div>
+
+                    <span>
+                        ACCOUNT LOGIN
+                    </span>
+
+                    <h2>
+                        Welcome Back!
+                    </h2>
+
+                    <p>
+                        Login to access your SkillSync account.
+                    </p>
+
+                </div>
+
+
+                <%- include("../partials/messages") %>
+
+
+                <form
+                    action="/auth/login"
+                    method="POST"
+                    class="auth-modern-form"
+                >
+
+                    <div class="auth-input-group">
+
+                        <label>
+                            Email
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <span>
+                                ✉️
+                            </span>
+
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-input-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <span>
+                                🔒
+                            </span>
+
+                            <input
+                                type="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="auth-submit-btn"
+                    >
+                        🔐 Login to SkillSync
+                    </button>
+
+                </form>
+
+
+                <div class="auth-switch">
+
+                    <span>
+                        Don't have an account?
+                    </span>
+
+                    <a href="/auth/register">
+                        Create an account →
+                    </a>
+
+                </div>
+
+
+                <a
+                    href="/"
+                    class="auth-back-home"
+                >
+                    ← Back to Home
+                </a>
+
+
+            </section>
+
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

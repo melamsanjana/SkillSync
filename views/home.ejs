@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SkillSync - Learn, Teach & Exchange</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <%- include("partials/navbar") %>
+
+
+    <main class="skillsync-home">
+
+
+        <!-- HERO -->
+
+        <section class="home-hero">
+
+            <div class="home-hero-content">
+
+                <div class="home-badge">
+                    ✨ SKILL EXCHANGE PLATFORM
+                </div>
+
+                <h1>
+                    Learn.
+                    <span>Teach.</span>
+                    Exchange.
+                </h1>
+
+                <p>
+                    SkillSync helps people connect with each other,
+                    exchange knowledge, learn new skills and grow
+                    together.
+                </p>
+
+
+                <div class="home-actions">
+
+                    <% if (currentUser) { %>
+
+                        <a
+                            href="/dashboard"
+                            class="home-btn home-btn-primary"
+                        >
+                            📊 Go to Dashboard
+                        </a>
+
+                        <a
+                            href="/discover"
+                            class="home-btn home-btn-secondary"
+                        >
+                            🔍 Discover Users
+                        </a>
+
+                    <% } else { %>
+
+                        <a
+                            href="/auth/register"
+                            class="home-btn home-btn-primary"
+                        >
+                            🚀 Get Started
+                        </a>
+
+                        <a
+                            href="/auth/login"
+                            class="home-btn home-btn-secondary"
+                        >
+                            🔐 Login
+                        </a>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+
+            <div class="home-hero-visual">
+
+                <div class="floating-card card-one">
+                    🎓
+                    <strong>Learn</strong>
+                    <small>Discover new skills</small>
+                </div>
+
+                <div class="floating-card card-two">
+                    👨‍🏫
+                    <strong>Teach</strong>
+                    <small>Share your knowledge</small>
+                </div>
+
+                <div class="floating-card card-three">
+                    🤝
+                    <strong>Exchange</strong>
+                    <small>Grow together</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="home-section">
+
+            <div class="home-section-title">
+
+                <span>
+                    HOW SKILLSYNC WORKS
+                </span>
+
+                <h2>
+                    One platform for learning and sharing
+                </h2>
+
+                <p>
+                    Turn the skills you have into opportunities
+                    to learn something new.
+                </p>
+
+            </div>
+
+
+            <div class="home-feature-grid">
+
+
+                <div class="home-feature-card lavender">
+
+                    <div class="home-feature-icon">
+                        🛠️
+                    </div>
+
+                    <h3>
+                        Add Your Skills
+                    </h3>
+
+                    <p>
+                        Tell SkillSync what you can teach
+                        and what you want to learn.
+                    </p>
+
+                </div>
+
+
+                <div class="home-feature-card blue">
+
+                    <div class="home-feature-icon">
+                        🔍
+                    </div>
+
+                    <h3>
+                        Discover People
+                    </h3>
+
+                    <p>
+                        Find people who can help you learn
+                        the skills you are interested in.
+                    </p>
+
+                </div>
+
+
+                <div class="home-feature-card mint">
+
+                    <div class="home-feature-icon">
+                        🤝
+                    </div>
+
+                    <h3>
+                        Exchange Skills
+                    </h3>
+
+                    <p>
+                        Send and accept skill exchange
+                        requests and start learning.
+                    </p>
+
+                </div>
+
+
+                <div class="home-feature-card peach">
+
+                    <div class="home-feature-icon">
+                        📚
+                    </div>
+
+                    <h3>
+                        Learn Together
+                    </h3>
+
+                    <p>
+                        Use the learning workspace to share
+                        topics, materials and doubts.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+
+        <section class="home-cta">
+
+            <div>
+
+                <span>
+                    READY TO START?
+                </span>
+
+                <h2>
+                    Your next skill exchange starts here.
+                </h2>
+
+                <p>
+                    Connect with people, share what you know
+                    and keep learning.
+                </p>
+
+            </div>
+
+
+            <% if (currentUser) { %>
+
+                <a
+                    href="/discover"
+                    class="home-btn home-btn-primary"
+                >
+                    🔍 Start Discovering
+                </a>
+
+            <% } else { %>
+
+                <a
+                    href="/auth/register"
+                    class="home-btn home-btn-primary"
+                >
+                    🚀 Join SkillSync
+                </a>
+
+            <% } %>
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>

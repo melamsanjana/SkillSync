@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Skills - SkillSync</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <%- include("partials/navbar.ejs") %>
+
+
+    <main class="skills-page">
+
+        <div class="skills-container">
+
+
+            <%- include("partials/messages.ejs") %>
+
+
+            <!-- HEADER -->
+
+            <section class="skills-hero">
+
+                <div>
+
+                    <span>
+                        MY SKILLS
+                    </span>
+
+                    <h1>
+                        🛠️ Build Your Skill Profile
+                    </h1>
+
+                    <p>
+                        Add the skills you can teach and the
+                        skills you want to learn.
+                    </p>
+
+                </div>
+
+
+                <div class="skills-hero-icon">
+                    ✨
+                </div>
+
+            </section>
+
+
+            <!-- ADD SKILL -->
+
+            <section class="add-skill-container">
+
+                <div class="skills-section-heading">
+
+                    <div class="skills-section-icon purple">
+                        ➕
+                    </div>
+
+                    <div>
+
+                        <span>
+                            ADD A NEW SKILL
+                        </span>
+
+                        <h2>
+                            What would you like to add?
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <form
+                    action="/skills/add"
+                    method="POST"
+                    class="skill-add-form"
+                >
+
+                    <div class="skill-form-field">
+
+                        <label>
+                            Skill Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="skillName"
+                            placeholder="Example: Java"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="skill-form-field">
+
+                        <label>
+                            Skill Type
+                        </label>
+
+                        <select
+                            name="type"
+                            required
+                        >
+
+                            <option value="">
+                                Select Type
+                            </option>
+
+                            <option value="offered">
+                                I Can Teach / Offer
+                            </option>
+
+                            <option value="wanted">
+                                I Want to Learn
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="skill-form-button">
+
+                        <button
+                            type="submit"
+                            class="skills-btn skills-btn-purple"
+                        >
+                            ➕ Add Skill
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- EXISTING SKILLS -->
+
+            <section class="my-skills-container">
+
+                <div class="skills-section-heading">
+
+                    <div class="skills-section-icon blue">
+                        📚
+                    </div>
+
+                    <div>
+
+                        <span>
+                            YOUR SKILL COLLECTION
+                        </span>
+
+                        <h2>
+                            My Added Skills
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <% if (userSkills.length === 0) { %>
+
+
+                    <div class="skills-empty">
+
+                        <div class="skills-empty-icon">
+                            🛠️
+                        </div>
+
+                        <h3>
+                            No Skills Added Yet
+                        </h3>
+
+                        <p>
+                            Add your first skill above to start
+                            building your SkillSync profile.
+                        </p>
+
+                    </div>
+
+
+                <% } else { %>
+
+
+                    <div class="skills-list">
+
+
+                        <% userSkills.forEach(userSkill => { %>
+
+
+                            <article
+                                class="skill-item-card
+                                <%= userSkill.type === 'offered'
+                                    ? 'skill-offered-card'
+                                    : 'skill-wanted-card' %>"
+                            >
+
+
+                                <div class="skill-item-left">
+
+                                    <div class="skill-item-icon">
+
+                                        <%= userSkill.type === "offered"
+                                            ? "🎓"
+                                            : "📚" %>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span class="skill-type-label">
+
+                                            <%= userSkill.type === "offered"
+                                                ? "CAN TEACH"
+                                                : "WANT TO LEARN" %>
+
+                                        </span>
+
+                                        <h3>
+                                            <%= userSkill.Skill.name %>
+                                        </h3>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="skill-item-right">
+
+                                    <span
+                                        class="skill-type-badge
+                                        <%= userSkill.type === 'offered'
+                                            ? 'offered-badge'
+                                            : 'wanted-badge' %>"
+                                    >
+
+                                        <%= userSkill.type === "offered"
+                                            ? "✓ Teaching"
+                                            : "📖 Learning" %>
+
+                                    </span>
+
+
+                                    <form
+                                        action="/skills/delete/<%= userSkill.id %>"
+                                        method="POST"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="skills-delete-btn"
+                                        >
+                                            🗑️ Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+
+                            </article>
+
+
+                        <% }); %>
+
+
+                    </div>
+
+
+                <% } %>
+
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+</body>
+
+</html>
